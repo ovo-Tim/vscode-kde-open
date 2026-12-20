@@ -1,0 +1,50 @@
+{
+  "name": "kde-remote-open",
+  "displayName": "KDE Remote Open",
+  "publisher": "local",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ovo-Tim/vscode-kde-open.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ovo-Tim/vscode-kde-open/issues"
+  },
+  "homepage": "https://github.com/ovo-Tim/vscode-kde-open#readme",
+  "engines": { "vscode": "^1.74.0" },
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onCommand:kdeRemoteOpen.open"],
+  "contributes": {
+    "commands": [
+      { "command": "kdeRemoteOpen.open", "title": "Open Locally with KDE" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "kdeRemoteOpen.open", "group": "navigation" }
+      ]
+    },
+    "keybindings": [
+      { "command": "kdeRemoteOpen.open", "key": "ctrl+alt+o" }
+    ],
+    "configuration": {
+      "title": "KDE Remote Open",
+      "properties": {
+        "kdeRemoteOpen.opener": {
+          "type": "string",
+          "enum": ["xdg-open", "kioclient", "kioclient5", "kioclient6"],
+          "default": "xdg-open",
+          "scope": "application",
+          "description": "Local host opener."
+        },
+        "kdeRemoteOpen.hostMap": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": { "type": "string" },
+          "scope": "application",
+          "description": "SSH alias to SFTP authority, e.g. user@host:22."
+        }
+      }
+    }
+  }
+}
